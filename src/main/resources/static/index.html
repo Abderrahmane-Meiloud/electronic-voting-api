@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <div>
+                <h1>Electronic Voting System</h1>
+                <p>Simple REST API Dashboard</p>
+            </div>
+            <button id="refreshDashboardBtn" class="secondary-button" type="button">Refresh Data</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="summary-grid" aria-label="Dashboard summary">
+            <article class="summary-card">
+                <span>Users</span>
+                <strong id="usersCount">0</strong>
+            </article>
+            <article class="summary-card">
+                <span>Elections</span>
+                <strong id="electionsCount">0</strong>
+            </article>
+            <article class="summary-card">
+                <span>Candidates</span>
+                <strong id="candidatesCount">0</strong>
+            </article>
+            <article class="summary-card">
+                <span>Votes</span>
+                <strong id="votesCount">0</strong>
+            </article>
+        </section>
+
+        <p id="globalStatus" class="status-message" role="status"></p>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Users</h2>
+                <button id="reloadUsersBtn" class="secondary-button" type="button">Reload</button>
+            </div>
+            <form id="userForm" class="form-grid">
+                <label>
+                    Full Name
+                    <input id="userFullName" type="text" required>
+                </label>
+                <label>
+                    Email
+                    <input id="userEmail" type="email" required>
+                </label>
+                <label>
+                    Password
+                    <input id="userPassword" type="password" required>
+                </label>
+                <label>
+                    Role
+                    <select id="userRole" required>
+                        <option value="VOTER">VOTER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </label>
+                <button type="submit">Create User</button>
+            </form>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Has Voted</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Elections</h2>
+                <button id="reloadElectionsBtn" class="secondary-button" type="button">Reload</button>
+            </div>
+            <form id="electionForm" class="form-grid">
+                <label>
+                    Title
+                    <input id="electionTitle" type="text" required>
+                </label>
+                <label>
+                    Description
+                    <input id="electionDescription" type="text" required>
+                </label>
+                <label>
+                    Start Date
+                    <input id="electionStartDate" type="datetime-local" required>
+                </label>
+                <label>
+                    End Date
+                    <input id="electionEndDate" type="datetime-local" required>
+                </label>
+                <label class="checkbox-label">
+                    <input id="electionActive" type="checkbox" checked>
+                    Active
+                </label>
+                <button type="submit">Create Election</button>
+            </form>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Start</th>
+                            <th>End</th>
+                            <th>Active</th>
+                        </tr>
+                    </thead>
+                    <tbody id="electionsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <h2>Candidates</h2>
+                <button id="reloadCandidatesBtn" class="secondary-button" type="button">Reload</button>
+            </div>
+            <form id="candidateForm" class="form-grid">
+                <label>
+                    Full Name
+                    <input id="candidateFullName" type="text" required>
+                </label>
+                <label>
+                    Description
+                    <input id="candidateDescription" type="text" required>
+                </label>
+                <label>
+                    Election ID
+                    <input id="candidateElectionId" type="number" min="1" required>
+                </label>
+                <button type="submit">Create Candidate</button>
+            </form>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Election ID</th>
+                            <th>Election Title</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody id="candidatesTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Voting</h2>
+            <form id="voteForm" class="form-grid">
+                <label>
+                    User ID
+                    <input id="voteUserId" type="number" min="1" required>
+                </label>
+                <label>
+                    Election ID
+                    <input id="voteElectionId" type="number" min="1" required>
+                </label>
+                <label>
+                    Candidate ID
+                    <input id="voteCandidateId" type="number" min="1" required>
+                </label>
+                <button type="submit">Submit Vote</button>
+            </form>
+            <p id="voteStatus" class="status-message" role="status"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Results</h2>
+            <div class="form-grid results-controls">
+                <label>
+                    Election ID
+                    <input id="resultsElectionId" type="number" min="1" required>
+                </label>
+                <button id="loadResultsBtn" type="button">Load Results</button>
+                <button id="loadWinnerBtn" class="secondary-button" type="button">Load Winner</button>
+            </div>
+            <p id="resultsStatus" class="status-message" role="status"></p>
+            <div class="results-summary">
+                <span>Election:</span>
+                <strong id="resultsElectionTitle">-</strong>
+                <span>Total Votes:</span>
+                <strong id="resultsTotalVotes">0</strong>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Candidate ID</th>
+                            <th>Candidate Name</th>
+                            <th>Votes</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable"></tbody>
+                </table>
+            </div>
+            <div id="winnerBox" class="winner-box"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
